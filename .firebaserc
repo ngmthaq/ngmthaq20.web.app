@@ -1,0 +1,4 @@
+{
+  "projects": { "default": "ngmthaq-3958e" },
+  "targets": { "ngmthaq-3958e": { "hosting": { "app": ["ngmthaq20"] } } }
+}

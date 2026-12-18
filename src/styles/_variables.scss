@@ -1,0 +1,116 @@
+// --------------------------------------------------
+// Colors (base + theme map)
+// --------------------------------------------------
+$white: #ffffff;
+$black: #000000;
+$primary: #0b5cff;
+$secondary: #6c757d;
+$success: #198754;
+$info: #0dcaf0;
+$warning: #ffc107;
+$danger: #dc3545;
+$light: #f8f9fa;
+$dark: #212529;
+$theme-colors: (
+  'primary': $primary,
+  'secondary': $secondary,
+  'success': $success,
+  'info': $info,
+  'warning': $warning,
+  'danger': $danger,
+  'light': $light,
+  'dark': $dark,
+);
+
+// --------------------------------------------------
+// Body
+// --------------------------------------------------
+$body-bg: $light;
+$body-color: $dark;
+
+// --------------------------------------------------
+// Typography
+// --------------------------------------------------
+$font-family-sans-serif:
+  'Inter',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  'Helvetica Neue',
+  Arial,
+  sans-serif;
+$font-family-base: $font-family-sans-serif;
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.25rem;
+$font-size-sm: 0.875rem;
+$font-weight-base: 400;
+$line-height-base: 1.5;
+$headings-font-family: $font-family-base;
+$headings-font-weight: 600;
+$headings-color: $body-color;
+$headings-line-height: 1.2;
+
+// --------------------------------------------------
+// Spacing
+// --------------------------------------------------
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: (
+    $spacer * 0.25,
+  ),
+  2: (
+    $spacer * 0.5,
+  ),
+  3: $spacer,
+  4: (
+    $spacer * 1.5,
+  ),
+  5: (
+    $spacer * 3,
+  ),
+  6: (
+    $spacer * 4,
+  ),
+  7: (
+    $spacer * 5,
+  ),
+  8: (
+    $spacer * 6,
+  ),
+);
+
+// --------------------------------------------------
+// Borders & Radii
+// --------------------------------------------------
+$border-width: 1px;
+$border-color: rgba($black, 0.125);
+$border-radius: 0.375rem;
+$border-radius-lg: 0.5rem;
+$border-radius-sm: 0.25rem;
+
+// --------------------------------------------------
+// Shadows
+// --------------------------------------------------
+$box-shadow-sm: 0 0.125rem 0.25rem rgba($black, 0.075);
+$box-shadow: 0 0.5rem 1rem rgba($black, 0.15);
+$box-shadow-lg: 0 1rem 3rem rgba($black, 0.175);
+
+// --------------------------------------------------
+// Z-index scale
+// --------------------------------------------------
+$zindex-dropdown: 1000;
+$zindex-sticky: 1020;
+$zindex-fixed: 1030;
+$zindex-navbar: 1040; // custom navbar z-index
+$zindex-modal-backdrop: 1050;
+$zindex-modal: 1060;
+$zindex-popover: 1070;
+$zindex-tooltip: 1080;
+
+$card-border-radius: 0.625rem;
+
+// --------------------------------------------------
+// Utilities: add more overrides below as needed
+// --------------------------------------------------
