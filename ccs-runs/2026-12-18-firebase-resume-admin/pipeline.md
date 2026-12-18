@@ -27,4 +27,4 @@ Move https://github.com/ngmthaq/src.ngmthaq.github.io to this folder, and:
 | build   | ✅ done          | research R-01..R-03; `plan.md` (v1) + `plan-2.md` (v2: GitHub Actions deploy) approved; CS-01..17 done; TC-01..08, TC-10 PASS, TC-09 SKIPPED (no second user); review accepted; `evidence/INDEX.md` |
 | verify  | ⏭ skipped        | Browser cases TC-04..08 already ran in build (Opus browser runner) |
 | commit  | ✅ done          | `7565929` on `main` (one commit, user's choice); `ccs-runs/` not committed |
-| ship    | 🔄 running       | Repo https://github.com/ngmthaq/ngmthaq20.web.app (public) created, 6 `VITE_FIREBASE_*` variables set; waiting for `FIREBASE_SERVICE_ACCOUNT` secret, then push `main` (no PR: single-branch repo) |
+| ship    | ✅ done          | Repo https://github.com/ngmthaq/ngmthaq20.web.app (public); vars + `FIREBASE_SERVICE_ACCOUNT` secret set; pushed `main` (7565929, 5cb7e73, 477883b); deploy run 50339234141 ✅ → https://ngmthaq20.web.app (no PR: single-branch repo) |

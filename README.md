@@ -24,5 +24,5 @@ Pushing to main deploys via GitHub Actions (.github/workflows/deploy.yml). See '
 
 1. Push this repo to GitHub.
 2. In Google Cloud console (project `ngmthaq-3958e`), go to IAM, then Service accounts. Create one and give it these roles: Firebase Hosting Admin, API Keys Viewer, Service Usage Consumer, Firebase Rules Admin, Cloud Datastore Index Admin. Create a JSON key.
-3. In the GitHub repo, go to Settings, then Secrets and variables, then Actions. Add the secret `FIREBASE_SERVICE_ACCOUNT` with the JSON key content. Add the 6 `VITE_FIREBASE_*` variables (from Firebase project settings, Web app config).
+3. In the GitHub repo, go to Settings, then Secrets and variables, then Actions. Add the secret `FIREBASE_SERVICE_ACCOUNT` with the JSON key content. Add the 6 `VITE_FIREBASE_*` secrets too (from Firebase project settings, Web app config).
 4. Push to main (or run the workflow by hand) to deploy. Node 24.12+ is needed (firebase SDK engine).
