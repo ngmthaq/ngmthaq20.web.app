@@ -20,4 +20,4 @@
 | build  | ✅ done          | research R-01..R-04; `plan.md` (v1) + `plan-2.md` (v2: MD5 fix) approved; CS-01..38 done; TC-01..17 PASS after 1 fix round (sidebar scroll, JWT placeholders, MD5 padding); review accepted; `evidence/INDEX.md` |
 | verify | ⏭ skipped        | Browser cases TC-03..17 already ran in build (Opus browser runner) |
 | commit | ✅ done          | `3a8613d` on `main` (39 files); `.tanstack/`, untracked graphify files and `ccs-runs/` not committed |
-| ship   | ⬜ not started  | |
+| ship   | ✅ done          | pushed `main` (3a8613d, 434eb4b, 2cfe705); deploy run 50418171950 ✅ → https://ngmthaq20.web.app (no PR: single-branch repo) |
