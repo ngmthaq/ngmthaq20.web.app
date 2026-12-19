@@ -1,118 +1,84 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
+import { useMemo, useState } from 'react';
+import { Alert, Form } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/jwt-decoder/')({
   component: RouteComponent,
 });
 
+const base64UrlDecode = (str: string) => {
+  let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (base64.length % 4) {
+    base64 += '=';
+  }
+  return atob(base64);
+};
+
+function decodeJwt(token: string) {
+  try {
+    const parts = token.trim().split('.');
+    if (parts.length !== 3) throw new Error('Invalid JWT format');
+    const header = JSON.stringify(JSON.parse(base64UrlDecode(parts[0])), null, 2);
+    const payload = JSON.stringify(JSON.parse(base64UrlDecode(parts[1])), null, 2);
+    return { header, payload, signature: parts[2], error: '' };
+  } catch (e) {
+    return { header: '', payload: '', signature: '', error: (e as Error).message };
+  }
+}
+
 function RouteComponent() {
   const [token, setToken] = useState('');
-  const [header, setHeader] = useState('');
-  const [payload, setPayload] = useState('');
-  const [signature, setSignature] = useState('');
-  const [error, setError] = useState('');
 
-  const base64UrlDecode = (str: string) => {
-    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (base64.length % 4) {
-      base64 += '=';
-    }
-    return atob(base64);
-  };
-
-  const handleDecode = () => {
-    setError('');
-    setHeader('');
-    setPayload('');
-    setSignature('');
-    try {
-      const parts = token.split('.');
-      if (parts.length !== 3) throw new Error('Invalid JWT format');
-      const decodedHeader = JSON.parse(base64UrlDecode(parts[0]));
-      const decodedPayload = JSON.parse(base64UrlDecode(parts[1]));
-      setHeader(JSON.stringify(decodedHeader, null, 2));
-      setPayload(JSON.stringify(decodedPayload, null, 2));
-      setSignature(parts[2]);
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  };
+  const { header, payload, signature, error } = useMemo(
+    () => (token.trim() ? decodeJwt(token) : { header: '', payload: '', signature: '', error: '' }),
+    [token],
+  );
+  const empty = !error && !header && !payload && !signature;
 
   return (
     <ToolPageLayout title='JWT Decoder' icon='bi-shield-lock'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-key text-primary' /> JWT Token
-              </Card.Title>
-              <Form.Control
-                as='textarea'
-                rows={6}
-                value={token}
-                onChange={e => setToken(e.target.value)}
-                placeholder='Paste your JWT token here...'
-                style={{ minHeight: '500px' }}
-              />
-              <Button className='mt-3 w-100' onClick={handleDecode}>
-                Decode
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-unlock text-primary' /> Decoded
-              </Card.Title>
-              <div style={{ height: '560px', overflow: 'auto' }}>
-                {error && <Alert variant='danger'>{error}</Alert>}
-                {!error && (header || payload || signature) ? (
-                  <div>
-                    <Card className='mb-3 border-0 rounded-3'>
-                      <Card.Body>
-                        <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                          <i className='bi bi-file-code text-primary' /> Header
-                        </Card.Title>
-                        <pre className='code-output'>
-                          <code>{header}</code>
-                        </pre>
-                      </Card.Body>
-                    </Card>
-                    <Card className='mb-3 border-0 rounded-3'>
-                      <Card.Body>
-                        <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                          <i className='bi bi-file-text text-primary' /> Payload
-                        </Card.Title>
-                        <pre className='code-output'>
-                          <code>{payload}</code>
-                        </pre>
-                      </Card.Body>
-                    </Card>
-                    <Card className='border-0 rounded-3'>
-                      <Card.Body>
-                        <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                          <i className='bi bi-pen text-primary' /> Signature
-                        </Card.Title>
-                        <p style={{ wordBreak: 'break-all' }}>{signature}</p>
-                      </Card.Body>
-                    </Card>
-                  </div>
-                ) : (
-                  !error && (
-                    <p className='text-muted'>Decoded JWT will appear here after decoding.</p>
-                  )
-                )}
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='JWT Token' icon='bi-key'>
+        <Form.Control
+          as='textarea'
+          rows={6}
+          className='tool-editor'
+          value={token}
+          onChange={e => setToken(e.target.value)}
+          placeholder='Paste your JWT token here...'
+        />
+      </ToolPanel>
+
+      <ToolPanel title='Header' icon='bi-file-code' actions={<CopyButton text={header} />}>
+        {error && <Alert variant='danger'>{error}</Alert>}
+        {empty && <p className='text-muted mb-0'>Decoded JWT will appear here.</p>}
+        {header && (
+          <pre className='code-output mb-0'>
+            <code>{header}</code>
+          </pre>
+        )}
+      </ToolPanel>
+
+      <ToolPanel title='Payload' icon='bi-file-text' actions={<CopyButton text={payload} />}>
+        {!payload && <p className='text-muted mb-0'>Decoded JWT will appear here.</p>}
+        {payload && (
+          <pre className='code-output mb-0'>
+            <code>{payload}</code>
+          </pre>
+        )}
+      </ToolPanel>
+
+      <ToolPanel title='Signature' icon='bi-pen' actions={<CopyButton text={signature} />}>
+        {!signature && <p className='text-muted mb-0'>Decoded JWT will appear here.</p>}
+        {signature && (
+          <p className='mb-0' style={{ wordBreak: 'break-all' }}>
+            {signature}
+          </p>
+        )}
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Button, Col, Form, Row } from 'react-bootstrap';
 
-import { copyToClipboard } from '../../../helpers/copy';
+import { CopyButton } from '../../../components/CopyButton';
 import { normalizeResume } from '../../../helpers/resume';
 import type { ResumeInfo } from '../../../helpers/resume';
 
@@ -55,13 +55,9 @@ export function JsonTools({ value, onImport }: JsonToolsProps) {
       <Col lg={6}>
         <h2 className='h6'>Export</h2>
         <Form.Control as='textarea' rows={18} value={exported} readOnly />
-        <Button
-          className='mt-2'
-          variant='outline-primary'
-          onClick={() => copyToClipboard(exported)}
-        >
-          Copy
-        </Button>
+        <div className='mt-2'>
+          <CopyButton text={exported} label='Copy' />
+        </div>
       </Col>
     </Row>
   );

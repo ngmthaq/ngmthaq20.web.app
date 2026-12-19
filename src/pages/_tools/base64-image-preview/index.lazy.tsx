@@ -1,8 +1,10 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
+import { useMemo, useState } from 'react';
+import { Alert, Form } from 'react-bootstrap';
 
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
 
 export const Route = createLazyFileRoute('/_tools/base64-image-preview/')({
   component: RouteComponent,
@@ -69,76 +71,43 @@ function normalizeInputToDataUrl(input: string): { dataUrl?: string; error?: str
 
 function RouteComponent() {
   const [input, setInput] = useState('');
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const debouncedInput = useDebouncedValue(input, 300);
 
-  const handlePreview = () => {
-    setError(null);
-    setDataUrl(null);
-    const res = normalizeInputToDataUrl(input);
-    if (res.error) {
-      setError(res.error);
-    } else if (res.dataUrl) {
-      setDataUrl(res.dataUrl);
-    } else {
-      setError('Unknown error while parsing input');
-    }
-  };
+  const result = useMemo(
+    () => (debouncedInput.trim() ? normalizeInputToDataUrl(debouncedInput) : null),
+    [debouncedInput],
+  );
 
   return (
     <ToolPageLayout title='Base64 Image Preview' icon='bi-eye'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-input-cursor-text text-primary' /> Input Base64
-              </Card.Title>
-              <Form.Group className='mb-3'>
-                <Form.Label>Base64 string or data URL</Form.Label>
-                <Form.Control
-                  as='textarea'
-                  rows={12}
-                  value={input}
-                  onChange={e => setInput(e.target.value)}
-                  placeholder='Paste data:image/png;base64,... or raw base64 here'
-                  style={{ minHeight: '300px' }}
-                />
-              </Form.Group>
+      <ToolPanel title='Input Base64' icon='bi-input-cursor-text'>
+        <Form.Group>
+          <Form.Label>Base64 string or data URL</Form.Label>
+          <Form.Control
+            as='textarea'
+            rows={8}
+            className='tool-editor'
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            placeholder='Paste data:image/png;base64,... or raw base64 here'
+          />
+        </Form.Group>
+      </ToolPanel>
 
-              <Button onClick={handlePreview} className='w-100'>
-                Preview
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-image text-primary' /> Preview
-              </Card.Title>
-              {error && <Alert variant='danger'>{error}</Alert>}
-              {!error && !dataUrl && (
-                <div className='text-muted'>
-                  Paste a base64 image and click Preview to see it here.
-                </div>
-              )}
-              {dataUrl && (
-                <div className='mt-5' style={{ textAlign: 'center' }}>
-                  <img
-                    src={dataUrl}
-                    alt='Preview'
-                    className='img-fluid'
-                    style={{ maxHeight: '60vh' }}
-                  />
-                </div>
-              )}
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='Preview' icon='bi-image'>
+        {result?.error && <Alert variant='danger'>{result.error}</Alert>}
+        {!result && <div className='text-muted'>Paste a base64 image to see it here.</div>}
+        {result?.dataUrl && (
+          <div className='text-center'>
+            <img
+              src={result.dataUrl}
+              alt='Preview'
+              className='img-fluid'
+              style={{ maxHeight: '60vh' }}
+            />
+          </div>
+        )}
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

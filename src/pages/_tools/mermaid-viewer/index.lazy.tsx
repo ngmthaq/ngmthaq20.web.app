@@ -2,10 +2,12 @@ import { createLazyFileRoute } from '@tanstack/react-router';
 import MarkdownPreview from '@uiw/react-markdown-preview';
 import mermaid from 'mermaid';
 import { useState, useRef, useEffect, Fragment } from 'react';
-import { Row, Col, Card, Form } from 'react-bootstrap';
+import { Form } from 'react-bootstrap';
 import { getCodeString } from 'rehype-rewrite';
 
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
 
 export const Route = createLazyFileRoute('/_tools/mermaid-viewer/')({
   component: RouteComponent,
@@ -83,53 +85,35 @@ Bob-->>John: Jolly good!
 
 function RouteComponent() {
   const [markdown, setMarkdown] = useState(sample);
+  const debouncedMarkdown = useDebouncedValue(markdown, 500);
 
   return (
     <ToolPageLayout title='Mermaid Viewer' icon='bi-diagram-3'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2} className='mb-3'>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-pencil text-primary' /> Markdown / Mermaid Input
-              </Card.Title>
-              <Form.Control
-                as='textarea'
-                rows={15}
-                value={markdown}
-                onChange={e => setMarkdown(e.target.value)}
-                placeholder='Enter markdown with ```mermaid code blocks...'
-                style={{ height: '600px' }}
-              />
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-eye text-primary' /> Rendered Output
-              </Card.Title>
-              <div
-                className='bg-light border rounded-3 p-3'
-                style={{ height: '600px', overflow: 'auto' }}
-              >
-                {markdown ? (
-                  <MarkdownPreview
-                    source={markdown}
-                    components={{ code: Code }}
-                    wrapperElement={{
-                      'data-color-mode': 'light',
-                    }}
-                  />
-                ) : (
-                  <p className='text-muted'>Rendered markdown will appear here...</p>
-                )}
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='Markdown / Mermaid Input' icon='bi-pencil'>
+        <Form.Control
+          as='textarea'
+          rows={10}
+          className='tool-editor'
+          value={markdown}
+          onChange={e => setMarkdown(e.target.value)}
+          placeholder='Enter markdown with ```mermaid code blocks...'
+        />
+      </ToolPanel>
+      <ToolPanel title='Rendered Output' icon='bi-eye'>
+        <div className='tool-output bg-light border rounded-3 p-3'>
+          {debouncedMarkdown ? (
+            <MarkdownPreview
+              source={debouncedMarkdown}
+              components={{ code: Code }}
+              wrapperElement={{
+                'data-color-mode': 'light',
+              }}
+            />
+          ) : (
+            <p className='text-muted'>Rendered markdown will appear here...</p>
+          )}
+        </div>
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

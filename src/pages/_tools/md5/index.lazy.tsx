@@ -1,9 +1,11 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Row, Col, Card, Form, Button } from 'react-bootstrap';
+import { useMemo, useState } from 'react';
+import { Form } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
-import { copyToClipboard } from '../../../helpers/copy';
+import { ToolPanel } from '../../../components/ToolPanel';
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
 
 export const Route = createLazyFileRoute('/_tools/md5/')({
   component: RouteComponent,
@@ -46,8 +48,11 @@ function md5(input: string): string {
   padded.set(withOne);
 
   // Append original length in little-endian
-  for (let i = 0; i < 8; i++) {
-    padded[paddedLen + i] = (originalBitLen >>> (8 * i)) & 0xff;
+  const bitLenLow = originalBitLen >>> 0;
+  const bitLenHigh = Math.floor(originalBitLen / 2 ** 32) >>> 0;
+  for (let i = 0; i < 4; i++) {
+    padded[paddedLen + i] = (bitLenLow >>> (8 * i)) & 0xff;
+    padded[paddedLen + 4 + i] = (bitLenHigh >>> (8 * i)) & 0xff;
   }
 
   // Process the message in successive 512-bit (64-byte) chunks
@@ -114,60 +119,26 @@ function md5(input: string): string {
 
 function RouteComponent() {
   const [input, setInput] = useState('');
-  const [result, setResult] = useState<string | null>(null);
-
-  const handleCompute = () => {
-    setResult(md5(input));
-  };
+  const debouncedInput = useDebouncedValue(input, 300);
+  const result = useMemo(() => (debouncedInput ? md5(debouncedInput) : ''), [debouncedInput]);
 
   return (
     <ToolPageLayout title='MD5' icon='bi-lock'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-pencil text-primary' /> Input
-              </Card.Title>
-              <Form.Group className='mb-3'>
-                <Form.Label>Text to hash</Form.Label>
-                <Form.Control
-                  as='textarea'
-                  rows={8}
-                  value={input}
-                  onChange={e => setInput(e.target.value)}
-                />
-              </Form.Group>
-              <Button onClick={handleCompute} className='w-100'>
-                Compute MD5
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-hash text-primary' /> Result
-              </Card.Title>
-              <Form.Group>
-                <div className='d-flex justify-content-between align-items-center mb-1'>
-                  <Form.Label className='mb-0'>MD5 (hex)</Form.Label>
-                  <Button
-                    size='sm'
-                    variant='outline-secondary'
-                    onClick={() => copyToClipboard(result ?? '')}
-                  >
-                    <i className='bi bi-clipboard' />
-                  </Button>
-                </div>
-                <Form.Control readOnly as='textarea' rows={8} value={result ?? ''} />
-              </Form.Group>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='Input' icon='bi-pencil'>
+        <Form.Group>
+          <Form.Label>Text to hash</Form.Label>
+          <Form.Control
+            as='textarea'
+            rows={8}
+            className='tool-editor'
+            value={input}
+            onChange={e => setInput(e.target.value)}
+          />
+        </Form.Group>
+      </ToolPanel>
+      <ToolPanel title='MD5 (hex)' icon='bi-hash' actions={<CopyButton text={result} />}>
+        <Form.Control readOnly className='font-monospace' value={result} />
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

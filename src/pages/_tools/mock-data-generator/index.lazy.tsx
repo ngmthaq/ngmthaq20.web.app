@@ -3,7 +3,9 @@ import { createLazyFileRoute } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { Row, Col, Card, Button } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/mock-data-generator/')({
   component: RouteComponent,
@@ -189,54 +191,41 @@ function RouteComponent() {
 
   return (
     <ToolPageLayout title='Mock Data Generator' icon='bi-database-fill-gear'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-diagram-3 text-primary' /> Schema Builder
-              </Card.Title>
-              <div>{renderFields()}</div>
-              <Row className='mb-3'>
-                <Col sm={12}>
-                  <label className='form-label'>Number of Records:</label>
-                  <input
-                    type='number'
-                    className='form-control'
-                    value={numberOfRecords}
-                    onChange={e => setNumberOfRecords(Math.max(1, parseInt(e.target.value) || 1))}
-                    min={1}
-                  />
-                </Col>
-              </Row>
-              <Row className='mb-3'>
-                <Col sm={6}>
-                  <Button onClick={() => addField()} className='w-100 mb-1'>
-                    Add Field
-                  </Button>
-                </Col>
-                <Col sm={6}>
-                  <Button onClick={generateJson} className='w-100 mb-1'>
-                    Generate JSON
-                  </Button>
-                </Col>
-              </Row>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-braces text-primary' /> Generated JSON
-              </Card.Title>
-              <pre className='code-output'>
-                {generatedJson || 'Generated JSON will appear here...'}
-              </pre>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel
+        title='Schema Builder'
+        icon='bi-diagram-3'
+        actions={
+          <Button size='sm' onClick={generateJson}>
+            Generate JSON
+          </Button>
+        }
+      >
+        <div>{renderFields()}</div>
+        <div className='d-flex flex-wrap gap-3 align-items-end'>
+          <div>
+            <label className='form-label'>Number of Records:</label>
+            <input
+              type='number'
+              className='form-control'
+              value={numberOfRecords}
+              onChange={e => setNumberOfRecords(Math.max(1, parseInt(e.target.value) || 1))}
+              min={1}
+            />
+          </div>
+          <Button variant='outline-primary' onClick={() => addField()}>
+            Add Field
+          </Button>
+        </div>
+      </ToolPanel>
+      <ToolPanel
+        title='Generated JSON'
+        icon='bi-braces'
+        actions={<CopyButton text={generatedJson} />}
+      >
+        <pre className='code-output tool-output mb-0'>
+          {generatedJson || 'Generated JSON will appear here...'}
+        </pre>
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

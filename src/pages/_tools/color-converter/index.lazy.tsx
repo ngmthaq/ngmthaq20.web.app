@@ -1,9 +1,10 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { Row, Col, Card, Form, Button } from 'react-bootstrap';
+import { Row, Col, Form } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
-import { copyToClipboard } from '../../../helpers/copy';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/color-converter/')({
   component: RouteComponent,
@@ -115,149 +116,136 @@ function RouteComponent() {
     setHex(rgbToHex(rgbVal.r, rgbVal.g, rgbVal.b));
   };
 
+  const rgbText = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+  const hslText = `${hsl.h}°, ${hsl.s}%, ${hsl.l}%`;
+
   return (
     <ToolPageLayout title='Color Converter' icon='bi-palette'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-input-cursor text-primary' /> HEX
-              </Card.Title>
-              <Form.Control
-                type='text'
-                value={hex}
-                onChange={handleHexChange}
-                placeholder='#000000'
-              />
-              <hr />
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold mt-3'>
-                <i className='bi bi-sliders text-primary' /> RGB
-              </Card.Title>
-              <Form.Group className='mb-2'>
-                <Form.Label>R</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='0'
-                  max='255'
-                  value={rgb.r}
-                  onChange={e => handleRgbChange('r', e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group className='mb-2'>
-                <Form.Label>G</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='0'
-                  max='255'
-                  value={rgb.g}
-                  onChange={e => handleRgbChange('g', e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group className='mb-2'>
-                <Form.Label>B</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='0'
-                  max='255'
-                  value={rgb.b}
-                  onChange={e => handleRgbChange('b', e.target.value)}
-                />
-              </Form.Group>
-              <hr />
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold mt-3'>
-                <i className='bi bi-circle-half text-primary' /> HSL
-              </Card.Title>
-              <Form.Group className='mb-2'>
-                <Form.Label>H</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='0'
-                  max='360'
-                  value={hsl.h}
-                  onChange={e => handleHslChange('h', e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group className='mb-2'>
-                <Form.Label>S (%)</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='0'
-                  max='100'
-                  value={hsl.s}
-                  onChange={e => handleHslChange('s', e.target.value)}
-                />
-              </Form.Group>
-              <Form.Group className='mb-2'>
-                <Form.Label>L (%)</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='0'
-                  max='100'
-                  value={hsl.l}
-                  onChange={e => handleHslChange('l', e.target.value)}
-                />
-              </Form.Group>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-palette2 text-primary' /> Color Preview
-              </Card.Title>
-              <div
-                style={{
-                  width: '100%',
-                  height: '160px',
-                  backgroundColor: hex,
-                  border: '1px solid #ccc',
-                  borderRadius: '5px',
-                }}
-              />
-              <div className='mt-3'>
-                <div className='d-flex justify-content-between align-items-center mb-2'>
-                  <p className='mb-0'>
-                    <strong>HEX:</strong> {hex}
-                  </p>
-                  <Button
-                    size='sm'
-                    variant='outline-secondary'
-                    onClick={() => copyToClipboard(hex)}
-                  >
-                    <i className='bi bi-clipboard' />
-                  </Button>
-                </div>
-                <div className='d-flex justify-content-between align-items-center mb-2'>
-                  <p className='mb-0'>
-                    <strong>RGB:</strong> {`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`}
-                  </p>
-                  <Button
-                    size='sm'
-                    variant='outline-secondary'
-                    onClick={() => copyToClipboard(`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`)}
-                  >
-                    <i className='bi bi-clipboard' />
-                  </Button>
-                </div>
-                <div className='d-flex justify-content-between align-items-center mb-2'>
-                  <p className='mb-0'>
-                    <strong>HSL:</strong> {`${hsl.h}°, ${hsl.s}%, ${hsl.l}%`}
-                  </p>
-                  <Button
-                    size='sm'
-                    variant='outline-secondary'
-                    onClick={() => copyToClipboard(`${hsl.h}°, ${hsl.s}%, ${hsl.l}%`)}
-                  >
-                    <i className='bi bi-clipboard' />
-                  </Button>
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='Input' icon='bi-sliders'>
+        <Row xs={1} md={3} className='g-3'>
+          <Col>
+            <Form.Label>HEX</Form.Label>
+            <Form.Control
+              type='text'
+              value={hex}
+              onChange={handleHexChange}
+              placeholder='#000000'
+            />
+          </Col>
+          <Col>
+            <Row xs={3} className='g-2'>
+              <Col>
+                <Form.Group>
+                  <Form.Label>R</Form.Label>
+                  <Form.Control
+                    type='number'
+                    min='0'
+                    max='255'
+                    value={rgb.r}
+                    onChange={e => handleRgbChange('r', e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+              <Col>
+                <Form.Group>
+                  <Form.Label>G</Form.Label>
+                  <Form.Control
+                    type='number'
+                    min='0'
+                    max='255'
+                    value={rgb.g}
+                    onChange={e => handleRgbChange('g', e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+              <Col>
+                <Form.Group>
+                  <Form.Label>B</Form.Label>
+                  <Form.Control
+                    type='number'
+                    min='0'
+                    max='255'
+                    value={rgb.b}
+                    onChange={e => handleRgbChange('b', e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Col>
+          <Col>
+            <Row xs={3} className='g-2'>
+              <Col>
+                <Form.Group>
+                  <Form.Label>H</Form.Label>
+                  <Form.Control
+                    type='number'
+                    min='0'
+                    max='360'
+                    value={hsl.h}
+                    onChange={e => handleHslChange('h', e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+              <Col>
+                <Form.Group>
+                  <Form.Label>S (%)</Form.Label>
+                  <Form.Control
+                    type='number'
+                    min='0'
+                    max='100'
+                    value={hsl.s}
+                    onChange={e => handleHslChange('s', e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+              <Col>
+                <Form.Group>
+                  <Form.Label>L (%)</Form.Label>
+                  <Form.Control
+                    type='number'
+                    min='0'
+                    max='100'
+                    value={hsl.l}
+                    onChange={e => handleHslChange('l', e.target.value)}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </Col>
+        </Row>
+      </ToolPanel>
+
+      <ToolPanel title='Output' icon='bi-palette2'>
+        <div
+          style={{
+            width: '100%',
+            height: '120px',
+            backgroundColor: hex,
+            border: '1px solid #ccc',
+            borderRadius: '5px',
+          }}
+        />
+        <div className='mt-3'>
+          <div className='d-flex justify-content-between align-items-center mb-2'>
+            <p className='mb-0'>
+              <strong>HEX:</strong> {hex}
+            </p>
+            <CopyButton text={hex} />
+          </div>
+          <div className='d-flex justify-content-between align-items-center mb-2'>
+            <p className='mb-0'>
+              <strong>RGB:</strong> {rgbText}
+            </p>
+            <CopyButton text={rgbText} />
+          </div>
+          <div className='d-flex justify-content-between align-items-center mb-2'>
+            <p className='mb-0'>
+              <strong>HSL:</strong> {hslText}
+            </p>
+            <CopyButton text={hslText} />
+          </div>
+        </div>
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

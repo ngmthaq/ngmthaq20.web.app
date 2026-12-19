@@ -1,26 +1,27 @@
 import { Link } from '@tanstack/react-router';
-import { useRef, useState, useEffect } from 'react';
-import { Container, Navbar, Nav } from 'react-bootstrap';
+import { useState } from 'react';
+import { Nav, Navbar, Offcanvas } from 'react-bootstrap';
+
+import { ToolSidebar } from './ToolSidebar';
 
 type AppShellProps = { children: React.ReactNode };
 
 export function AppShell({ children }: AppShellProps) {
-  const [showQR, setShowQR] = useState(false);
-  const qrRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (qrRef.current && !qrRef.current.contains(e.target as Node)) {
-        setShowQR(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  const [showNav, setShowNav] = useState(false);
+  const open = () => setShowNav(true);
+  const close = () => setShowNav(false);
 
   return (
-    <div className='d-flex flex-column min-vh-100'>
+    <div className='d-flex flex-column vh-100'>
       <Navbar sticky='top' bg='white' className='border-bottom shadow-sm px-3'>
+        <button
+          type='button'
+          className='btn btn-outline-secondary btn-sm me-2 d-lg-none'
+          onClick={open}
+          aria-label='Open tools menu'
+        >
+          <i className='bi bi-list' />
+        </button>
         <Navbar.Brand as={Link} to='/' className='d-flex align-items-center gap-2 fw-bold'>
           <i className='bi bi-tools text-primary' />
           DevTools by ngmthaq
@@ -38,50 +39,23 @@ export function AppShell({ children }: AppShellProps) {
         </Nav>
       </Navbar>
 
-      <main className='flex-grow-1'>{children}</main>
+      <div className='d-flex flex-grow-1 overflow-hidden'>
+        <Offcanvas
+          show={showNav}
+          onHide={close}
+          responsive='lg'
+          className='tool-sidebar border-end'
+        >
+          <Offcanvas.Header closeButton>
+            <Offcanvas.Title>Tools</Offcanvas.Title>
+          </Offcanvas.Header>
+          <Offcanvas.Body className='p-0 d-flex flex-column'>
+            <ToolSidebar onNavigate={close} onRequestOpen={open} />
+          </Offcanvas.Body>
+        </Offcanvas>
 
-      <footer className='border-top py-3 mt-auto'>
-        <Container>
-          <div className='d-flex flex-column align-items-center gap-2'>
-            <small className='text-muted'>
-              If you find this project useful, consider supporting me —
-            </small>
-            <div style={{ position: 'relative', display: 'inline-block' }} ref={qrRef}>
-              <button
-                type='button'
-                className='btn btn-outline-secondary btn-sm'
-                onClick={() => setShowQR(s => !s)}
-                aria-expanded={showQR}
-              >
-                <i className='bi bi-qr-code me-1' /> Donate
-              </button>
-              {showQR && (
-                <div
-                  role='dialog'
-                  aria-label='Donate QR code'
-                  style={{
-                    position: 'absolute',
-                    bottom: 'calc(100% + 8px)',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: 'white',
-                    borderRadius: 8,
-                    boxShadow: '0 6px 18px rgba(0,0,0,0.12)',
-                    overflow: 'hidden',
-                    zIndex: 1000,
-                    width: 200,
-                  }}
-                >
-                  <img src='/qr-code.png' alt='Donate QR code' className='img-fluid' />
-                </div>
-              )}
-            </div>
-            <small className='text-muted'>
-              &copy; {new Date().getFullYear()} ngmthaq. All rights reserved.
-            </small>
-          </div>
-        </Container>
-      </footer>
+        <main className='flex-grow-1 overflow-auto'>{children}</main>
+      </div>
     </div>
   );
 }

@@ -1,9 +1,10 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
+import { Alert, Button, Form } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
-import { copyToClipboard } from '../../../helpers/copy';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/image-to-base64/')({
   component: RouteComponent,
@@ -54,88 +55,43 @@ function RouteComponent() {
 
   return (
     <ToolPageLayout title='Image to Base64' icon='bi-image-fill'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-upload text-primary' /> Upload Image
-              </Card.Title>
-              <Form.Control
-                type='file'
-                accept='image/*'
-                onChange={handleFileChange}
-                className='mb-2'
-              />
-              <div className='text-muted small mb-3'>
-                Select an image (PNG, JPEG, GIF, WebP, etc.). The file will be converted to a base64
-                data URL.
-              </div>
+      <ToolPanel
+        title='Upload Image'
+        icon='bi-upload'
+        actions={
+          <Button size='sm' onClick={handleConvert} disabled={!file}>
+            Convert to Base64
+          </Button>
+        }
+      >
+        {error && <Alert variant='danger'>{error}</Alert>}
+        <Form.Control type='file' accept='image/*' onChange={handleFileChange} className='mb-2' />
+        <div className='text-muted small'>
+          Select an image (PNG, JPEG, GIF, WebP, etc.). The file will be converted to a base64 data
+          URL.
+        </div>
+        {dataUrl && (
+          <div className='mt-3 text-center'>
+            <img src={dataUrl} alt='Preview' className='img-fluid' style={{ maxHeight: '20vh' }} />
+          </div>
+        )}
+      </ToolPanel>
 
-              {error && <Alert variant='danger'>{error}</Alert>}
+      <ToolPanel title='Data URL' icon='bi-code' actions={<CopyButton text={dataUrl || ''} />}>
+        {dataUrl ? (
+          <Form.Control as='textarea' rows={6} className='tool-editor' value={dataUrl} readOnly />
+        ) : (
+          <div className='text-muted'>No result yet. Upload an image and click Convert.</div>
+        )}
+      </ToolPanel>
 
-              <Button onClick={handleConvert} className='w-100' disabled={!file}>
-                Convert to Base64
-              </Button>
-
-              {dataUrl && (
-                <div className='mt-5' style={{ textAlign: 'center' }}>
-                  <img
-                    src={dataUrl}
-                    alt='Preview'
-                    className='img-fluid'
-                    style={{ maxHeight: '20vh' }}
-                  />
-                </div>
-              )}
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-code text-primary' /> Result
-              </Card.Title>
-              {!dataUrl && !error && (
-                <div className='text-muted'>No result yet. Upload an image and click Convert.</div>
-              )}
-              {dataUrl && (
-                <>
-                  <Form.Group className='mb-2'>
-                    <div className='d-flex justify-content-between align-items-center mb-1'>
-                      <Form.Label className='mb-0'>Data URL</Form.Label>
-                      <Button
-                        size='sm'
-                        variant='outline-secondary'
-                        onClick={() => copyToClipboard(dataUrl)}
-                      >
-                        <i className='bi bi-clipboard' />
-                      </Button>
-                    </div>
-                    <Form.Control as='textarea' rows={8} value={dataUrl} readOnly />
-                  </Form.Group>
-
-                  <Form.Group className='mb-2'>
-                    <div className='d-flex justify-content-between align-items-center mb-1'>
-                      <Form.Label className='mb-0'>Raw Base64</Form.Label>
-                      <Button
-                        size='sm'
-                        variant='outline-secondary'
-                        onClick={() => copyToClipboard(rawBase64 || '')}
-                      >
-                        <i className='bi bi-clipboard' />
-                      </Button>
-                    </div>
-                    <Form.Control as='textarea' rows={6} value={rawBase64 || ''} readOnly />
-                  </Form.Group>
-                </>
-              )}
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='Raw Base64' icon='bi-code' actions={<CopyButton text={rawBase64 || ''} />}>
+        {rawBase64 ? (
+          <Form.Control as='textarea' rows={6} className='tool-editor' value={rawBase64} readOnly />
+        ) : (
+          <div className='text-muted'>No result yet.</div>
+        )}
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

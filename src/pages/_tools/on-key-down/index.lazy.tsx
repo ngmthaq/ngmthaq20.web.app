@@ -1,8 +1,9 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { Row, Col, Card, Form } from 'react-bootstrap';
+import { Form } from 'react-bootstrap';
 
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/on-key-down/')({
   component: RouteComponent,
@@ -33,39 +34,21 @@ function RouteComponent() {
 
   return (
     <ToolPageLayout title='On Key Down' icon='bi-keyboard'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-input-cursor text-primary' /> Key Input
-              </Card.Title>
-              <Form.Control
-                as='textarea'
-                rows={8}
-                onKeyDown={handleKeyDown}
-                placeholder='Type here to see key events...'
-              />
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-info-circle text-primary' /> Key Event Info
-              </Card.Title>
-              {keyEvent ? (
-                <pre className='code-output'>{JSON.stringify(keyEvent, null, 2)}</pre>
-              ) : (
-                <pre className='code-output'>
-                  Press any key in the input box to see event info here.
-                </pre>
-              )}
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='Key Input' icon='bi-input-cursor'>
+        <Form.Control
+          as='textarea'
+          rows={6}
+          onKeyDown={handleKeyDown}
+          placeholder='Type here to see key events...'
+        />
+      </ToolPanel>
+      <ToolPanel title='Key Event Info' icon='bi-info-circle'>
+        <pre className='code-output mb-0'>
+          {keyEvent
+            ? JSON.stringify(keyEvent, null, 2)
+            : 'Press any key in the input box to see event info here.'}
+        </pre>
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

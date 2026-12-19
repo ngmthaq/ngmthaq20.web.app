@@ -13,6 +13,7 @@ src/
 │       └── <tool-name>/index.lazy.tsx
 ├── components/               # Shared layout: AppShell, ToolPageLayout
 ├── helpers/                  # Small shared utils (e.g. copy.ts)
+├── hooks/                    # Shared React hooks (e.g. useDebouncedValue.ts)
 ├── router/                   # Router instance + routeTree.gen.ts (generated, do not edit)
 └── styles/                   # Bootstrap variables and global SCSS
 public/                       # Static assets

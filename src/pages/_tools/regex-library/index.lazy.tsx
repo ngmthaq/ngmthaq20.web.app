@@ -1,7 +1,9 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { Row, Col, Card } from 'react-bootstrap';
+import { ListGroup } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/regex-library/')({
   component: RouteComponent,
@@ -61,23 +63,24 @@ function RouteComponent() {
 
   return (
     <ToolPageLayout title='Regex Library' icon='bi-puzzle'>
-      {patterns.map((item, index) => (
-        <Row key={index} className='mb-4'>
-          <Col>
-            <Card className='shadow-sm h-100 border-0 rounded-3'>
-              <Card.Body>
-                <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                  <i className='bi bi-regex text-primary' /> {item.name}
-                </Card.Title>
-                <p>{item.description}</p>
-                <code className='bg-dark text-light rounded-2 p-3 font-monospace small d-block'>
-                  {item.pattern}
-                </code>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-      ))}
+      <ToolPanel title='Common patterns' icon='bi-regex' bodyClassName='p-0'>
+        <ListGroup variant='flush'>
+          {patterns.map(item => (
+            <ListGroup.Item key={item.name} className='py-3'>
+              <div className='d-flex align-items-center gap-2 mb-1'>
+                <span className='fw-semibold'>{item.name}</span>
+                <span className='text-muted small'>{item.description}</span>
+                <div className='ms-auto'>
+                  <CopyButton text={item.pattern} />
+                </div>
+              </div>
+              <code className='bg-dark text-light rounded-2 p-3 font-monospace small d-block'>
+                {item.pattern}
+              </code>
+            </ListGroup.Item>
+          ))}
+        </ListGroup>
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

@@ -1,9 +1,10 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { Row, Col, Card, Form, Button } from 'react-bootstrap';
+import { Form, Button } from 'react-bootstrap';
 
+import { CopyButton } from '../../../components/CopyButton';
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
-import { copyToClipboard } from '../../../helpers/copy';
+import { ToolPanel } from '../../../components/ToolPanel';
 
 export const Route = createLazyFileRoute('/_tools/text-generator/')({
   component: RouteComponent,
@@ -133,73 +134,57 @@ function RouteComponent() {
 
   return (
     <ToolPageLayout title='Text Generator' icon='bi-shuffle'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2}>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-sliders text-primary' /> Options
-              </Card.Title>
-              <Form.Group className='mb-3'>
-                <Form.Label>Type</Form.Label>
-                <Form.Select value={type} onChange={e => setType(e.target.value)}>
-                  <option value='lorem'>Lorem Ipsum</option>
-                  <option value='numbers'>Numbers</option>
-                </Form.Select>
-              </Form.Group>
-              <Form.Group className='mb-3'>
-                <Form.Label>Count</Form.Label>
-                <Form.Control
-                  type='number'
-                  min='1'
-                  value={count}
-                  onChange={e => setCount(parseInt(e.target.value) || 1)}
-                />
-              </Form.Group>
-              {type === 'lorem' && (
-                <Form.Group className='mb-3'>
-                  <Form.Label>Unit</Form.Label>
-                  <Form.Select value={unit} onChange={e => setUnit(e.target.value)}>
-                    <option value='paragraphs'>Paragraphs</option>
-                    <option value='sentences'>Sentences</option>
-                    <option value='words'>Words</option>
-                  </Form.Select>
-                </Form.Group>
-              )}
-              <Button onClick={handleGenerate} className='w-100'>
-                Generate
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-file-text text-primary' /> Generated Text
-              </Card.Title>
-              <div className='d-flex justify-content-between align-items-center mb-1'>
-                <Form.Label className='mb-0'>Generated Text</Form.Label>
-                <Button
-                  size='sm'
-                  variant='outline-secondary'
-                  onClick={() => copyToClipboard(generatedText)}
-                >
-                  <i className='bi bi-clipboard' />
-                </Button>
-              </div>
-              <Form.Control
-                as='textarea'
-                rows={12}
-                value={generatedText}
-                readOnly
-                placeholder='Generated text will appear here...'
-                style={{ minHeight: '300px' }}
-              />
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel
+        title='Options'
+        icon='bi-sliders'
+        actions={
+          <Button size='sm' onClick={handleGenerate}>
+            Generate
+          </Button>
+        }
+      >
+        <div className='d-flex flex-wrap gap-3 align-items-end'>
+          <Form.Group>
+            <Form.Label>Type</Form.Label>
+            <Form.Select value={type} onChange={e => setType(e.target.value)}>
+              <option value='lorem'>Lorem Ipsum</option>
+              <option value='numbers'>Numbers</option>
+            </Form.Select>
+          </Form.Group>
+          <Form.Group>
+            <Form.Label>Count</Form.Label>
+            <Form.Control
+              type='number'
+              min='1'
+              value={count}
+              onChange={e => setCount(parseInt(e.target.value) || 1)}
+            />
+          </Form.Group>
+          {type === 'lorem' && (
+            <Form.Group>
+              <Form.Label>Unit</Form.Label>
+              <Form.Select value={unit} onChange={e => setUnit(e.target.value)}>
+                <option value='paragraphs'>Paragraphs</option>
+                <option value='sentences'>Sentences</option>
+                <option value='words'>Words</option>
+              </Form.Select>
+            </Form.Group>
+          )}
+        </div>
+      </ToolPanel>
+      <ToolPanel
+        title='Generated Text'
+        icon='bi-file-text'
+        actions={<CopyButton text={generatedText} />}
+      >
+        <Form.Control
+          as='textarea'
+          rows={10}
+          value={generatedText}
+          readOnly
+          placeholder='Generated text will appear here...'
+        />
+      </ToolPanel>
     </ToolPageLayout>
   );
 }

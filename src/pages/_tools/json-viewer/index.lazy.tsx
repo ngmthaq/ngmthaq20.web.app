@@ -1,9 +1,11 @@
 import { createLazyFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Row, Col, Card, Form, Alert } from 'react-bootstrap';
+import { useMemo, useState } from 'react';
+import { Alert, Form } from 'react-bootstrap';
 import ReactJson from 'react-json-view';
 
 import { ToolPageLayout } from '../../../components/ToolPageLayout';
+import { ToolPanel } from '../../../components/ToolPanel';
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue';
 
 export const Route = createLazyFileRoute('/_tools/json-viewer/')({
   component: RouteComponent,
@@ -11,67 +13,45 @@ export const Route = createLazyFileRoute('/_tools/json-viewer/')({
 
 function RouteComponent() {
   const [input, setInput] = useState('');
-  const [parsed, setParsed] = useState<object | null>(null);
-  const [error, setError] = useState('');
+  const debouncedInput = useDebouncedValue(input, 300);
 
-  const handleInputChange = (value: string) => {
-    setError('');
-    setParsed(null);
+  const { parsed, error } = useMemo(() => {
     try {
-      const parsedObj = JSON.parse(value);
-      setParsed(parsedObj);
+      return { parsed: JSON.parse(debouncedInput) as object | null, error: '' };
     } catch (e) {
       // show error only if input is non-empty
-      if (value.trim()) setError((e as Error).message);
+      return { parsed: null, error: debouncedInput.trim() ? (e as Error).message : '' };
     }
-  };
+  }, [debouncedInput]);
 
   return (
     <ToolPageLayout title='JSON Viewer' icon='bi-braces'>
-      <Row xs={1} md={1} lg={2} xl={2} xxl={2} className='mb-3'>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-pencil text-primary' /> JSON Input
-              </Card.Title>
-              <Form.Control
-                as='textarea'
-                rows={10}
-                value={input}
-                onChange={e => {
-                  setInput(e.target.value);
-                  handleInputChange(e.target.value);
-                }}
-                placeholder='Paste your JSON here...'
-                style={{ height: '600px' }}
-              />
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col className='mb-3'>
-          <Card className='h-100 shadow-sm border-0 rounded-3'>
-            <Card.Body>
-              <Card.Title className='d-flex align-items-center gap-2 fw-semibold'>
-                <i className='bi bi-eye text-primary' /> Output
-              </Card.Title>
-              {error && <Alert variant='danger'>{error}</Alert>}
-              {parsed && (
-                <div style={{ height: 600, overflow: 'auto' }}>
-                  <ReactJson
-                    src={parsed}
-                    name={false}
-                    collapsed={1}
-                    enableClipboard={true}
-                    displayDataTypes={false}
-                  />
-                </div>
-              )}
-              {!error && !parsed && <p className='text-muted'>The parsed JSON will appear here.</p>}
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+      <ToolPanel title='JSON Input' icon='bi-pencil'>
+        <Form.Control
+          as='textarea'
+          rows={10}
+          className='tool-editor'
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          placeholder='Paste your JSON here...'
+        />
+      </ToolPanel>
+
+      <ToolPanel title='Tree' icon='bi-eye'>
+        {error && <Alert variant='danger'>{error}</Alert>}
+        {parsed && (
+          <div className='tool-output'>
+            <ReactJson
+              src={parsed}
+              name={false}
+              collapsed={1}
+              enableClipboard={true}
+              displayDataTypes={false}
+            />
+          </div>
+        )}
+        {!error && !parsed && <p className='text-muted mb-0'>The parsed JSON will appear here.</p>}
+      </ToolPanel>
     </ToolPageLayout>
   );
 }
