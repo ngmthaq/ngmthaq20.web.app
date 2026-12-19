@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/pages/index.tsx": {
-    "mtime": 1797613565.657398,
-    "seen": 1797639835.962282,
-    "ast_hash": "5949afd26b4c4ad4ac5ee3e68212a7ed",
+    "mtime": 1797643997.682236,
+    "seen": 1797643999.792469,
+    "ast_hash": "ff4f7332752e7aa50043c88ac5ccd493",
     "semantic_hash": ""
   },
   "src/pages/resume/index.lazy.tsx": {
@@ -471,6 +471,36 @@
     "mtime": 1797608693.0,
     "seen": 1797639835.9623091,
     "ast_hash": "1025267a618cb834376c84b17c017453",
+    "semantic_hash": ""
+  },
+  "src/helpers/websites.ts": {
+    "mtime": 1797643996.4641292,
+    "seen": 1797643999.792432,
+    "ast_hash": "afdfa0c470c0dd7eb0a19661a26275f3",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-home-my-websites-links/pipeline.md": {
+    "mtime": 1797643544.205473,
+    "seen": 1797643999.7924988,
+    "ast_hash": "3415a40a760b738608fd6962a2a2f121",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-home-my-websites-links/plan.md": {
+    "mtime": 1797643985.0468185,
+    "seen": 1797643999.7925,
+    "ast_hash": "694e532b86d03e2dd23a3fe905c5d23e",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-home-my-websites-links/research/R-01-home-page-structure.md": {
+    "mtime": 1797643601.4884675,
+    "seen": 1797643999.792501,
+    "ast_hash": "52d3c5f538335a4ef6b4348d87707fe6",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-home-my-websites-links/research/R-02-firestore-pattern.md": {
+    "mtime": 1797643743.7928662,
+    "seen": 1797643999.792502,
+    "ast_hash": "d6ed4ab26cba44d432e25085607c8ac6",
     "semantic_hash": ""
   }
 }
