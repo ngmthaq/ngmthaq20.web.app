@@ -101,6 +101,12 @@ export const TOOLS: ToolItem[] = [
     category: 'Converters',
   },
   { name: 'Image Converter', path: '/image-converter', icon: 'bi-image', category: 'Converters' },
+  {
+    name: 'Image Crop & Resize',
+    path: '/image-crop-resize',
+    icon: 'bi-crop',
+    category: 'Converters',
+  },
 
   { name: 'Text Generator', path: '/text-generator', icon: 'bi-shuffle', category: 'Generators' },
   {

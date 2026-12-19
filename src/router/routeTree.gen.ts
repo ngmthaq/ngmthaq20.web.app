@@ -74,6 +74,9 @@ const ToolsJavascriptRegexTestIndexLazyRouteImport = createFileRoute(
 const ToolsImageToBase64IndexLazyRouteImport = createFileRoute(
   '/_tools/image-to-base64/',
 )()
+const ToolsImageCropResizeIndexLazyRouteImport = createFileRoute(
+  '/_tools/image-crop-resize/',
+)()
 const ToolsImageConverterIndexLazyRouteImport = createFileRoute(
   '/_tools/image-converter/',
 )()
@@ -279,6 +282,16 @@ const ToolsImageToBase64IndexLazyRoute =
   } as any).lazy(() =>
     import('./../pages/_tools/image-to-base64/index.lazy').then((d) => d.Route),
   )
+const ToolsImageCropResizeIndexLazyRoute =
+  ToolsImageCropResizeIndexLazyRouteImport.update({
+    id: '/image-crop-resize/',
+    path: '/image-crop-resize/',
+    getParentRoute: () => ToolsRouteRoute,
+  } as any).lazy(() =>
+    import('./../pages/_tools/image-crop-resize/index.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const ToolsImageConverterIndexLazyRoute =
   ToolsImageConverterIndexLazyRouteImport.update({
     id: '/image-converter/',
@@ -321,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/color-converter': typeof ToolsColorConverterIndexLazyRoute
   '/csv-viewer': typeof ToolsCsvViewerIndexLazyRoute
   '/image-converter': typeof ToolsImageConverterIndexLazyRoute
+  '/image-crop-resize': typeof ToolsImageCropResizeIndexLazyRoute
   '/image-to-base64': typeof ToolsImageToBase64IndexLazyRoute
   '/javascript-regex-test': typeof ToolsJavascriptRegexTestIndexLazyRoute
   '/json-viewer': typeof ToolsJsonViewerIndexLazyRoute
@@ -350,6 +364,7 @@ export interface FileRoutesByTo {
   '/color-converter': typeof ToolsColorConverterIndexLazyRoute
   '/csv-viewer': typeof ToolsCsvViewerIndexLazyRoute
   '/image-converter': typeof ToolsImageConverterIndexLazyRoute
+  '/image-crop-resize': typeof ToolsImageCropResizeIndexLazyRoute
   '/image-to-base64': typeof ToolsImageToBase64IndexLazyRoute
   '/javascript-regex-test': typeof ToolsJavascriptRegexTestIndexLazyRoute
   '/json-viewer': typeof ToolsJsonViewerIndexLazyRoute
@@ -381,6 +396,7 @@ export interface FileRoutesById {
   '/_tools/color-converter/': typeof ToolsColorConverterIndexLazyRoute
   '/_tools/csv-viewer/': typeof ToolsCsvViewerIndexLazyRoute
   '/_tools/image-converter/': typeof ToolsImageConverterIndexLazyRoute
+  '/_tools/image-crop-resize/': typeof ToolsImageCropResizeIndexLazyRoute
   '/_tools/image-to-base64/': typeof ToolsImageToBase64IndexLazyRoute
   '/_tools/javascript-regex-test/': typeof ToolsJavascriptRegexTestIndexLazyRoute
   '/_tools/json-viewer/': typeof ToolsJsonViewerIndexLazyRoute
@@ -412,6 +428,7 @@ export interface FileRouteTypes {
     | '/color-converter'
     | '/csv-viewer'
     | '/image-converter'
+    | '/image-crop-resize'
     | '/image-to-base64'
     | '/javascript-regex-test'
     | '/json-viewer'
@@ -441,6 +458,7 @@ export interface FileRouteTypes {
     | '/color-converter'
     | '/csv-viewer'
     | '/image-converter'
+    | '/image-crop-resize'
     | '/image-to-base64'
     | '/javascript-regex-test'
     | '/json-viewer'
@@ -471,6 +489,7 @@ export interface FileRouteTypes {
     | '/_tools/color-converter/'
     | '/_tools/csv-viewer/'
     | '/_tools/image-converter/'
+    | '/_tools/image-crop-resize/'
     | '/_tools/image-to-base64/'
     | '/_tools/javascript-regex-test/'
     | '/_tools/json-viewer/'
@@ -670,6 +689,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsImageToBase64IndexLazyRouteImport
       parentRoute: typeof ToolsRouteRoute
     }
+    '/_tools/image-crop-resize/': {
+      id: '/_tools/image-crop-resize/'
+      path: '/image-crop-resize'
+      fullPath: '/image-crop-resize'
+      preLoaderRoute: typeof ToolsImageCropResizeIndexLazyRouteImport
+      parentRoute: typeof ToolsRouteRoute
+    }
     '/_tools/image-converter/': {
       id: '/_tools/image-converter/'
       path: '/image-converter'
@@ -706,6 +732,7 @@ interface ToolsRouteRouteChildren {
   ToolsColorConverterIndexLazyRoute: typeof ToolsColorConverterIndexLazyRoute
   ToolsCsvViewerIndexLazyRoute: typeof ToolsCsvViewerIndexLazyRoute
   ToolsImageConverterIndexLazyRoute: typeof ToolsImageConverterIndexLazyRoute
+  ToolsImageCropResizeIndexLazyRoute: typeof ToolsImageCropResizeIndexLazyRoute
   ToolsImageToBase64IndexLazyRoute: typeof ToolsImageToBase64IndexLazyRoute
   ToolsJavascriptRegexTestIndexLazyRoute: typeof ToolsJavascriptRegexTestIndexLazyRoute
   ToolsJsonViewerIndexLazyRoute: typeof ToolsJsonViewerIndexLazyRoute
@@ -733,6 +760,7 @@ const ToolsRouteRouteChildren: ToolsRouteRouteChildren = {
   ToolsColorConverterIndexLazyRoute: ToolsColorConverterIndexLazyRoute,
   ToolsCsvViewerIndexLazyRoute: ToolsCsvViewerIndexLazyRoute,
   ToolsImageConverterIndexLazyRoute: ToolsImageConverterIndexLazyRoute,
+  ToolsImageCropResizeIndexLazyRoute: ToolsImageCropResizeIndexLazyRoute,
   ToolsImageToBase64IndexLazyRoute: ToolsImageToBase64IndexLazyRoute,
   ToolsJavascriptRegexTestIndexLazyRoute:
     ToolsJavascriptRegexTestIndexLazyRoute,

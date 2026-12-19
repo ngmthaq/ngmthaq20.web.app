@@ -12,9 +12,9 @@
     "semantic_hash": "1e99aac4580ad8ce76c6f6293e846934"
   },
   "package.json": {
-    "mtime": 1797609484.8782244,
-    "seen": 1797639835.9622421,
-    "ast_hash": "e678c5c35e0b27a0fc57325b1e2cec34",
+    "mtime": 1797645168.254256,
+    "seen": 1797645238.2653298,
+    "ast_hash": "c8ca89094d11577cf7ffb177aaac29d6",
     "semantic_hash": ""
   },
   "src/App.tsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": "0698aa599b24c4c4ac28dfed9d9dee6f"
   },
   "src/router/routeTree.gen.ts": {
-    "mtime": 1797609540.9860396,
-    "seen": 1797639835.962285,
-    "ast_hash": "22adc89654054735256e98c1d69d15c1",
+    "mtime": 1797645217.4805005,
+    "seen": 1797645238.265383,
+    "ast_hash": "6b1e3950c6e66358ea257b1408f3071d",
     "semantic_hash": ""
   },
   "tsconfig.app.json": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "src/helpers/tools.ts": {
-    "mtime": 1797613566.2924657,
-    "seen": 1797639835.9622521,
-    "ast_hash": "07ddb2dfa0c95745c7376bffa02fd8dd",
+    "mtime": 1797645203.703908,
+    "seen": 1797645238.265341,
+    "ast_hash": "1a5ff51d01210aa5071d954ebab6598e",
     "semantic_hash": ""
   },
   "src/hooks/useDebouncedValue.ts": {
@@ -480,15 +480,15 @@
     "semantic_hash": ""
   },
   "ccs-runs/2026-12-19-home-my-websites-links/pipeline.md": {
-    "mtime": 1797643544.205473,
-    "seen": 1797643999.7924988,
-    "ast_hash": "3415a40a760b738608fd6962a2a2f121",
+    "mtime": 1797644324.9544013,
+    "seen": 1797645238.265409,
+    "ast_hash": "86c2d00eb0b701afd2cc758831b8a460",
     "semantic_hash": ""
   },
   "ccs-runs/2026-12-19-home-my-websites-links/plan.md": {
-    "mtime": 1797643985.0468185,
-    "seen": 1797643999.7925,
-    "ast_hash": "694e532b86d03e2dd23a3fe905c5d23e",
+    "mtime": 1797644089.148645,
+    "seen": 1797645238.26541,
+    "ast_hash": "2a6e62b98e4ab65cc2efcb025b2ae1b5",
     "semantic_hash": ""
   },
   "ccs-runs/2026-12-19-home-my-websites-links/research/R-01-home-page-structure.md": {
@@ -501,6 +501,48 @@
     "mtime": 1797643743.7928662,
     "seen": 1797643999.792502,
     "ast_hash": "d6ed4ab26cba44d432e25085607c8ac6",
+    "semantic_hash": ""
+  },
+  "src/pages/_tools/image-crop-resize/index.lazy.tsx": {
+    "mtime": 1797645653.4313314,
+    "seen": 1797645669.6642308,
+    "ast_hash": "3ff3987692fe9035e5657832ee1503fd",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/pipeline.md": {
+    "mtime": 1797645052.7657425,
+    "seen": 1797645238.265414,
+    "ast_hash": "5205a3d5b9e2ca5e4ce6099280c66309",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/plan.md": {
+    "mtime": 1797645130.1176958,
+    "seen": 1797645238.265415,
+    "ast_hash": "a7eee3e0e3402d84887c2c40129ad7b4",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/research/R-01-tool-page-pattern.md": {
+    "mtime": 1797644939.6380572,
+    "seen": 1797645238.265416,
+    "ast_hash": "7d8f2038050c5471a987c607af248fbe",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/research/R-02-bg-removal-libraries.md": {
+    "mtime": 1797644949.6408582,
+    "seen": 1797645238.2654169,
+    "ast_hash": "59fe1be5596d8f70534f2a51799c2da6",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/research/R-03-crop-library.md": {
+    "mtime": 1797644939.6864483,
+    "seen": 1797645238.265418,
+    "ast_hash": "544c3c624fdad68cbd62e129bc9d0ba3",
+    "semantic_hash": ""
+  },
+  "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/plan-2.md": {
+    "mtime": 1797645625.3156936,
+    "seen": 1797645669.6643,
+    "ast_hash": "2bbba0ccb7d3ef596697e8b7d9496248",
     "semantic_hash": ""
   }
 }
