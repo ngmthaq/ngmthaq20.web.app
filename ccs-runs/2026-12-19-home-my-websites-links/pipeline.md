@@ -11,6 +11,6 @@
 | Stage  | Status         | Output |
 | ------ | -------------- | ------ |
 | build  | ✅ done | plan.md; TC-01 build PASS, TC-02 lint PASS (evidence/terminal/) |
-| verify | 🔄 running | browser check TC-03, TC-04 started after commit |
+| verify | ✅ done | TC-03 PASS, TC-04 PASS (browser, evidence/browser/) |
 | commit | ✅ done | on main (user choice) |
 | ship   | ⛔ skipped | user chose commit on main, no PR |
