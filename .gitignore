@@ -28,3 +28,10 @@ dist-ssr
 
 # Graphify per-session cache
 graphify-out/cache/
+
+# TanStack Router plugin temp files
+.tanstack/
+
+# Graphify local outputs (regenerated)
+graphify-out/graph.html
+graphify-out/.graphify_labels*
