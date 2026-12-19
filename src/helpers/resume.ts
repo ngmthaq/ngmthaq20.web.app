@@ -126,6 +126,20 @@ export function normalizeResume(raw: unknown): ResumeInfo {
   };
 }
 
+// Years since the earliest start year in workExperiences, e.g. "2021 - 2022" -> 2021.
+export function yearsOfExperience(info: ResumeInfo): number {
+  const startYears = info.workExperiences
+    .map(experience => Number(experience.duration.match(/\d{4}/)?.[0]))
+    .filter(year => year > 0);
+  if (startYears.length === 0) return 0;
+  return new Date().getFullYear() - Math.min(...startYears);
+}
+
+// Replaces {years} in resume text with the computed years of experience.
+export function fillYears(text: string, info: ResumeInfo): string {
+  return text.replaceAll('{years}', String(yearsOfExperience(info)));
+}
+
 export async function getResume(): Promise<ResumeInfo | null> {
   const snapshot = await getDoc(doc(db, 'resume', 'main'));
   return snapshot.exists() ? normalizeResume(snapshot.data()) : null;

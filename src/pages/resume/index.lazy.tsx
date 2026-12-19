@@ -2,7 +2,7 @@ import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
 import { Alert, Container, Table, Spinner } from 'react-bootstrap';
 
-import { getResume } from '../../helpers/resume';
+import { fillYears, getResume } from '../../helpers/resume';
 import type { ResumeInfo } from '../../helpers/resume';
 
 export const Route = createLazyFileRoute('/resume/')({
@@ -84,7 +84,7 @@ function RouteComponent() {
         <p className='mb-2 border-bottom border-2 fw-bold text-uppercase'>General Information</p>
         <ul className='list-disc ps-4'>
           {info.generalInformations.map((value, index) => (
-            <li key={index}>{value}</li>
+            <li key={index}>{fillYears(value, info)}</li>
           ))}
         </ul>
       </div>
