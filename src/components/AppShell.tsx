@@ -32,9 +32,11 @@ export function AppShell({ children }: AppShellProps) {
             target='_blank'
             rel='noopener noreferrer'
             className='btn btn-outline-primary btn-sm'
+            aria-label='My Resume'
+            title='My Resume'
           >
-            <i className='bi bi-file-person me-1' />
-            My Resume
+            <i className='bi bi-file-person me-sm-1' />
+            <span className='d-none d-sm-inline'>My Resume</span>
           </a>
         </Nav>
       </Navbar>

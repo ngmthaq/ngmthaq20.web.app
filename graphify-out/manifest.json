@@ -24,9 +24,9 @@
     "semantic_hash": "cb3d775689838c73922476a9014f7788"
   },
   "src/components/AppShell.tsx": {
-    "mtime": 1797613566.33069,
-    "seen": 1797639835.9622452,
-    "ast_hash": "997fcb66274129884a595a1dd2dfecb7",
+    "mtime": 1797646958.9850645,
+    "seen": 1797646976.9299011,
+    "ast_hash": "73c4bebf31e4a39fad90f24b7aa648b3",
     "semantic_hash": ""
   },
   "src/components/ToolPageLayout.tsx": {
@@ -510,9 +510,9 @@
     "semantic_hash": ""
   },
   "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/pipeline.md": {
-    "mtime": 1797645052.7657425,
-    "seen": 1797645238.265414,
-    "ast_hash": "5205a3d5b9e2ca5e4ce6099280c66309",
+    "mtime": 1797646805.2649186,
+    "seen": 1797646976.929987,
+    "ast_hash": "b5c3bdb8c5330e18d1105da8ed51a24c",
     "semantic_hash": ""
   },
   "ccs-runs/2026-12-19-image-tools-resize-crop-remove-bg/plan.md": {

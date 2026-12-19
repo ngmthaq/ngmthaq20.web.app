@@ -1,7 +1,7 @@
 # Graph Report - ngmthaq20.web.app  (2026-12-19)
 
 ## Corpus Check
-- 87 files · ~57,826 words
+- 87 files · ~57,865 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 8, .scss 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6144eb90`
+- Built from commit: `a2be1b13`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
